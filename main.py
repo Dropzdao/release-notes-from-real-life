@@ -10,6 +10,9 @@ LINE = "v0.9.8 \u2014 Phone battery at 1% now lasts exactly long enough to send 
 def main() -> None:
     import os
 
+    if len(LINE) > 160:
+        raise SystemExit(f"entry too long: {len(LINE)} chars (max 160)")
+
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE)
